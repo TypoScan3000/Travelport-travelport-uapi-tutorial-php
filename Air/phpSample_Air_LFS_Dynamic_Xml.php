@@ -14,7 +14,7 @@
 * This code is for illustration purposes only.
 */
 $TARGETBRANCH = 'Enter the Target Branch that you received in your Welcome letter';
-$CREDENTIALS = 'Universal API/API1234567:Password provieded in the welcome leter';
+$CREDENTIALS = 'Universal API/API1234567:Password provided in the welcome letter';
 $Provider = '1V';//1G/1V/1P/ACH
 $PreferredDepDate = date('Y-m-d', strtotime("75 day"));//This should be taken from User input in HTML/PHP user interface
 $PreferredRetDate = date('Y-m-d', strtotime("81 day"));//This should be taken from User input in HTML/PHP user interface
@@ -69,7 +69,7 @@ $lfsRootNode->appendChild($lfsRootNodeattribute);
 //Below part of code might be different based on request structure
 
 $lfsRootNodeattribute = $message->createAttribute("SolutionResult");
-$lfsRootNodeattribute->value = "true";//If PricePoint is needed then we need to pass the value as false, bydefault this valus is false, incase of true we will receive PricingSolutions
+$lfsRootNodeattribute->value = "true";//If PricePoint is needed then we need to pass the value as false, by default this value is false, in case of true we will receive PricingSolutions
 $lfsRootNode->appendChild($lfsRootNodeattribute);
 
 $billPointOfSaleNode = $message->createElementNS("http://www.travelport.com/schema/common_v42_0","com:BillingPointOfSaleInfo","");
@@ -93,7 +93,7 @@ $prefOutDateAttribute->value = $PreferredDepDate;
 $prefOutDate->appendChild($prefOutDateAttribute);
 $prefOutDate = $outboundFlightLeg->appendChild($prefOutDate);
 
-//It can be aiportCode, or City Code, or CityOrAirportCode with any one of them as preferrence
+//It can be aiportCode, or City Code, or CityOrAirportCode with any one of them as preference
 $aiportCode = $message->createElementNS("http://www.travelport.com/schema/common_v42_0","com:Airport","");
 $aiportCodeattribute = $message->createAttribute("Code");
 $aiportCodeattribute->value = $Origin;
@@ -121,7 +121,7 @@ $prefOutDateAttribute->value = $PreferredRetDate;
 $prefOutDate->appendChild($prefOutDateAttribute);
 $prefOutDate = $inboundFlightLeg->appendChild($prefOutDate);
 
-//It can be aiportCode, or City Code, or CityOrAirportCode with any one of them as preferrence
+//It can be aiportCode, or City Code, or CityOrAirportCode with any one of them as preference
 $aiportCode = $message->createElementNS("http://www.travelport.com/schema/common_v42_0","com:Airport","");
 $aiportCodeattribute = $message->createAttribute("Code");
 $aiportCodeattribute->value = $Destination;
@@ -146,7 +146,7 @@ $prefCabinNode = $message->createElement("air:PermittedCabins");
 $prefCabinNode = $airSearchModifiersNode->appendChild($prefCabinNode);
 
 $prefCarrierNode = $message->createElement("air:PermittedCarriers");
-$prefCarrierNode = $airSearchModifiersNode->insertBefore($prefCarrierNode, $prefCabinNode);//this has been added just to show that a particular node can be inserted before a particualr node dynamically
+$prefCarrierNode = $airSearchModifiersNode->insertBefore($prefCarrierNode, $prefCabinNode);//this has been added just to show that a particular node can be inserted before a particular node dynamically
 
 
 //if there is multiple provider as permitted or preferred we can run this code in a loop to add all the carriers permitted
@@ -284,8 +284,8 @@ function parseOutput($content){	//parse the Search response to get values to use
 	$Results = $xml->children('SOAP',true);
 	foreach($Results->children('SOAP',true) as $fault){
 		if(strcmp($fault->getName(),'Fault') == 0){
-			//trigger_error("Error occurred request/response processing!", E_USER_ERROR);
-			$error = "Error occurred request/response processing! Check SOAP Fault";
+			//trigger_error("Error occurred during request/response processing!", E_USER_ERROR);
+			$error = "Error occurred during request/response processing! Check SOAP Fault";
 			throw new Exception($error);
 		}
 	}

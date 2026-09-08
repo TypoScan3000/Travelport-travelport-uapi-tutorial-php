@@ -51,7 +51,7 @@ function initializeHeader($message){ //Initialize all the header contents
 }
 
 function initializeCommons(){ //Initialize all the common parameters
-	//should be taken from other php-html forms, after initializing the valus keep them in session for later use
+	//should be taken from other php-html forms, after initializing the values keep them in session for later use
 	if(isset($_POST['submit'])){
 		$TARGETBRANCH = $_POST['targetbranch'];
 		$_SESSION["TARGETBRANCH"] = $TARGETBRANCH;

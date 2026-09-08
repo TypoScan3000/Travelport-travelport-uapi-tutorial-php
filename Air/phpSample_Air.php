@@ -14,7 +14,7 @@
 * This code is for illustration purposes only. 
 */
 $TARGETBRANCH = 'Enter the Target Branch that you received in your Welcome letter';
-$CREDENTIALS = 'Universal API/API1234567:Password provieded in the welcome leter';
+$CREDENTIALS = 'Universal API/API1234567:Password provided in the welcome letter';
 $Provider = 'ACH'; // Any provider you want to use like 1G/1P/1V/ACH
 
 $message = <<<EOM
@@ -105,7 +105,7 @@ function parseOutput($content){	//parse the Search response to get values to use
 	$Results = $xml->children('SOAP',true);
 	foreach($Results->children('SOAP',true) as $fault){
 		if(strcmp($fault->getName(),'Fault') == 0){
-			trigger_error("Error occurred request/response processing!", E_USER_ERROR);
+			trigger_error("Error occurred during request/response processing!", E_USER_ERROR);
 		}
 	}
 	

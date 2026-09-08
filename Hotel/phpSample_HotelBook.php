@@ -413,7 +413,7 @@ function parseDetailOutput(){
 	
 	foreach($Results->children('SOAP',true) as $fault){
 		if(strcmp($fault->getName(),'Fault') == 0){
-			//trigger_error("Error occurred request processing!", E_USER_ERROR);
+			//trigger_error("Error occurred during request processing!", E_USER_ERROR);
 			header("Location: http://LocationOfErrorPage/projects/Hotel/error.php"); // Use the location of the error page
 		}
 	}
